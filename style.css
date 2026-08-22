@@ -1,0 +1,1014 @@
+:root {
+  --bg1: #FDE9FF;
+  --bg2: #E4E8FF;
+
+  --pink: #FF8FC7;
+  --pink-d: #FF6FB8;
+
+  --purple: #E0A8E8;
+  --purple-d: #CB86D6;
+
+  --mint: #7FE9D0;
+  --mint-d: #5CDBBE;
+
+  --peach: #FFD3A8;
+
+  --ink: #5B4B8A;
+  --ink-soft: #8A7BB8;
+
+  --card: #FFFDFE;
+
+  --shadow: 0 10px 30px rgba(
+    177,
+    138,
+    255,
+    0.28
+  );
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+  margin: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+    circle at 20% 15%,
+    var(--bg1),
+    var(--bg2) 70%
+  );
+
+  font-family: 'Quicksand', sans-serif;
+
+  color: var(--ink);
+
+  padding: 10px;
+
+  overflow: hidden;
+
+  transition:
+    background 0.5s ease,
+    color 0.5s ease;
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+body.dark {
+  background: radial-gradient(
+    circle at 20% 15%,
+    #2b2140,
+    #1a1530 70%
+  );
+
+  color: #F1E9FF;
+}
+
+
+/* =========================================================
+   MAIN APP
+   ========================================================= */
+
+.app {
+  position: relative;
+
+  width: min(
+    1400px,
+    100%
+  );
+
+  max-width: 1400px;
+
+  max-height: 100%;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.page-title {
+  width: 100%;
+
+  text-align: center;
+
+  margin: 0 0 2px;
+
+  padding: 0;
+
+  line-height: 0.9;
+}
+
+.title {
+  display: block;
+
+  width: min(
+    1280px,
+    calc(100vw - 60px)
+  );
+
+  margin: 0 auto;
+
+  font-family: 'Playfair Display', serif;
+
+  font-weight: 900;
+
+  font-size: clamp(
+    52px,
+    5vw,
+    72px
+  );
+
+  line-height: 0.95;
+
+  letter-spacing: -2px;
+
+  text-transform: uppercase;
+
+  color: var(--ink);
+
+  white-space: nowrap;
+
+  text-align: center;
+}
+
+body.dark .title {
+  color: #F5EDFF;
+}
+
+
+/* =========================================================
+   SUBTITLE
+   ========================================================= */
+
+.subtitle {
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.35em;
+
+  text-transform: uppercase;
+
+  color: var(--purple-d);
+
+  margin-top: 3px;
+}
+
+body.dark .subtitle {
+  color: #E3B8F0;
+}
+
+
+/* =========================================================
+   SMALL VERTICAL STICKER
+   ========================================================= */
+
+.mascot-wrap {
+  width: 100%;
+
+  height: 70px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 5px;
+
+  position: relative;
+
+  z-index: 5;
+
+  overflow: visible;
+}
+
+.mascot-image {
+  display: block;
+
+  height: 60px;
+  width: auto;
+  max-height: 60px;
+  max-width: none;
+
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+
+  animation: lampGlow 2s ease-in-out infinite;
+}
+
+@keyframes lampGlow {
+  0% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 220, 120, 0));
+  }
+
+  25% {
+    transform: scale(1.03);
+    filter: brightness(1.12) drop-shadow(0 0 5px rgba(255, 220, 120, 0.35));
+  }
+
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.3) drop-shadow(0 0 14px rgba(255, 220, 120, 0.8));
+  }
+
+  75% {
+    transform: scale(1.03);
+    filter: brightness(1.12) drop-shadow(0 0 5px rgba(255, 220, 120, 0.35));
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 220, 120, 0));
+  }
+}
+
+/* =========================================================
+   CALCULATOR CARD
+   ========================================================= */
+
+.card {
+  width: 720px;
+
+  max-width: calc(100vw - 40px);
+
+  margin: 0 auto;
+
+  background: var(--card);
+
+  border-radius: 28px;
+
+  padding: 18px 20px 15px;
+
+  box-shadow: var(--shadow);
+
+  border: 3px solid #ffffffaa;
+
+  position: relative;
+}
+
+body.dark .card {
+  background: #2f2547;
+
+  border-color: #4a3d70;
+}
+
+
+/* =========================================================
+   TOP BUTTONS
+   ========================================================= */
+
+.top-row {
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  margin-bottom: 7px;
+
+  gap: 10px;
+}
+
+.icon-row.full {
+  width: 100%;
+
+  justify-content: space-between;
+}
+
+.icon-btn {
+  height: 29px;
+
+  padding: 0 11px;
+
+  border-radius: 12px;
+
+  border: none;
+
+  background: var(--bg1);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+
+  color: var(--purple-d);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.3s;
+
+  white-space: nowrap;
+}
+
+body.dark .icon-btn {
+  background: #453667;
+
+  color: #EDE1FF;
+}
+
+.icon-btn:hover {
+  transform: scale(1.08);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-row {
+  display: flex;
+
+  gap: 6px;
+}
+
+
+/* =========================================================
+   DISPLAY
+   ========================================================= */
+
+.display {
+  background: linear-gradient(
+    135deg,
+    var(--bg2),
+    #ffffff
+  );
+
+  border-radius: 20px;
+
+  padding: 9px 17px;
+
+  margin-bottom: 9px;
+
+  min-height: 74px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+  align-items: flex-end;
+
+  box-shadow:
+    inset 0 2px 8px rgba(
+      177,
+      138,
+      255,
+      0.18
+    );
+
+  overflow: hidden;
+}
+
+body.dark .display {
+  background: linear-gradient(
+    135deg,
+    #241b3c,
+    #2f2547
+  );
+}
+
+.expr {
+  font-size: 13px;
+
+  color: var(--ink-soft);
+
+  min-height: 17px;
+
+  letter-spacing: 0.3px;
+
+  word-break: break-all;
+
+  text-align: right;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+body.dark .expr {
+  color: #B7A6E6;
+}
+
+.result {
+  font-family: 'Fredoka', sans-serif;
+
+  font-weight: 600;
+
+  color: var(--ink);
+
+  word-break: break-all;
+
+  text-align: right;
+
+  width: 100%;
+
+  transition: transform 0.15s ease;
+
+  font-size: clamp(
+    20px,
+    4vw,
+    32px
+  );
+
+  line-height: 1.15;
+}
+
+body.dark .result {
+  color: #fff;
+}
+
+.result.pop {
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   HISTORY
+   ========================================================= */
+
+.history {
+  max-height: 0;
+
+  overflow: hidden;
+
+  transition:
+    max-height 0.35s ease,
+    margin 0.35s ease;
+
+  margin-bottom: 0;
+}
+
+.history.open {
+  max-height: 170px;
+
+  overflow-y: auto;
+
+  margin-bottom: 14px;
+}
+
+.history-item {
+  font-size: 13px;
+
+  padding: 8px 11px;
+
+  border-radius: 13px;
+
+  background: var(--bg1);
+
+  margin-bottom: 6px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: var(--ink-soft);
+
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+body.dark .history-item {
+  background: #3a2e5c;
+
+  color: #D8C7FF;
+}
+
+.history-item:hover {
+  background: var(--pink);
+
+  color: #fff;
+
+  transform: translateX(-3px);
+}
+
+.history-empty {
+  font-size: 12px;
+
+  text-align: center;
+
+  color: var(--ink-soft);
+
+  padding: 10px;
+}
+
+
+/* =========================================================
+   SCIENTIFIC GRID
+   ========================================================= */
+
+.sci-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    5,
+    1fr
+  );
+
+  gap: 6px;
+
+  margin-bottom: 7px;
+}
+
+.sci-grid button.key {
+  font-size: 13px;
+
+  padding: 8px 0;
+
+  background: #F1ECFF;
+
+  color: var(--purple-d);
+
+  box-shadow:
+    0 3px 0 rgba(
+      177,
+      138,
+      255,
+      0.2
+    );
+}
+
+body.dark .sci-grid button.key {
+  background: #3a2e5c;
+
+  color: #D8C7FF;
+}
+
+
+/* =========================================================
+   MAIN BUTTON GRID
+   ========================================================= */
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    4,
+    1fr
+  );
+
+  gap: 7px;
+}
+
+
+/* =========================================================
+   GENERAL BUTTONS
+   ========================================================= */
+
+button.key {
+  border: none;
+
+  border-radius: 15px;
+
+  padding: 13px 0;
+
+  font-family: 'Fredoka', sans-serif;
+
+  font-size: 19px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  background: var(--bg1);
+
+  color: var(--ink);
+
+  box-shadow:
+    0 4px 0 rgba(
+      177,
+      138,
+      255,
+      0.25
+    );
+
+  transition:
+    transform 0.12s cubic-bezier(
+      0.4,
+      1.6,
+      0.6,
+      1
+    ),
+    box-shadow 0.12s;
+}
+
+button.key:active {
+  transform:
+    translateY(4px)
+    scale(0.96);
+
+  box-shadow:
+    0 0 0 rgba(
+      0,
+      0,
+      0,
+      0
+    );
+}
+
+
+/* =========================================================
+   OPERATORS
+   ========================================================= */
+
+button.key.op {
+  background: var(--purple);
+
+  color: #fff;
+
+  box-shadow:
+    0 4px 0 var(--purple-d);
+}
+
+
+/* =========================================================
+   EQUAL
+   ========================================================= */
+
+button.key.eq {
+  background: linear-gradient(
+    135deg,
+    var(--pink),
+    var(--pink-d)
+  );
+
+  color: #fff;
+
+  box-shadow:
+    0 4px 0 #E0559E;
+}
+
+
+/* =========================================================
+   CLEAR
+   ========================================================= */
+
+button.key.clear {
+  background: var(--peach);
+
+  color: #7a4a10;
+
+  box-shadow:
+    0 4px 0 #E6B67F;
+}
+
+
+/* =========================================================
+   DARK MODE BUTTONS
+   ========================================================= */
+
+body.dark button.key {
+  background: #3a2e5c;
+
+  color: #EDE1FF;
+}
+
+body.dark button.key.op {
+  background: var(--purple-d);
+
+  box-shadow:
+    0 4px 0 #7A4FE0;
+}
+
+body.dark button.key.eq {
+  box-shadow:
+    0 4px 0 #C4408E;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer-note {
+  text-align: center;
+
+  font-size: 9px;
+
+  color: var(--ink-soft);
+
+  margin-top: 6px;
+
+  opacity: 0.8;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .app {
+    width: 100%;
+  }
+
+  .title {
+    width: calc(100vw - 40px);
+
+    font-size: clamp(
+      42px,
+      7vw,
+      64px
+    );
+  }
+
+  .mascot-wrap {
+    height: 65px;
+  }
+
+  .mascot-image {
+    height: 55px;
+
+    max-height: 55px;
+  }
+
+  .card {
+    width: 720px;
+
+    max-width: calc(100vw - 30px);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .title {
+    width: calc(100vw - 20px);
+
+    font-size: clamp(
+      32px,
+      10vw,
+      50px
+    );
+
+    letter-spacing: -1px;
+  }
+
+  .subtitle {
+    font-size: 8px;
+
+    letter-spacing: 0.3em;
+  }
+
+  .mascot-wrap {
+    height: 55px;
+
+    margin-bottom: 2px;
+  }
+
+  .mascot-image {
+    height: 45px;
+
+    max-height: 45px;
+  }
+
+  .card {
+    width: calc(100vw - 20px);
+
+    padding: 13px 13px 12px;
+  }
+
+  .icon-btn {
+    height: 25px;
+
+    padding: 0 8px;
+
+    font-size: 9px;
+  }
+
+  .display {
+    min-height: 62px;
+
+    padding: 8px 13px;
+  }
+
+  .expr {
+    font-size: 11px;
+
+    min-height: 15px;
+  }
+
+  .result {
+    font-size: 22px;
+  }
+
+  .sci-grid {
+    gap: 5px;
+  }
+
+  .sci-grid button.key {
+    font-size: 10px;
+
+    padding: 6px 0;
+  }
+
+  .grid {
+    gap: 6px;
+  }
+
+  button.key {
+    padding: 11px 0;
+
+    font-size: 17px;
+
+    border-radius: 13px;
+  }
+
+  .footer-note {
+    font-size: 8px;
+
+    margin-top: 5px;
+  }
+}
+
+
+/* =========================================================
+   SHORT SCREEN
+   ========================================================= */
+
+@media (max-height: 800px) {
+
+  .title {
+    font-size: clamp(
+      44px,
+      5vw,
+      64px
+    );
+  }
+
+  .subtitle {
+    margin-top: 2px;
+  }
+
+  .mascot-wrap {
+    height: 58px;
+
+    margin-bottom: 1px;
+  }
+
+  .mascot-image {
+    height: 50px;
+
+    max-height: 50px;
+  }
+
+  .card {
+    padding-top: 14px;
+
+    padding-bottom: 12px;
+  }
+
+  .display {
+    min-height: 65px;
+
+    margin-bottom: 7px;
+  }
+
+  button.key {
+    padding: 11px 0;
+  }
+
+  .sci-grid button.key {
+    padding: 6px 0;
+  }
+}
+
+
+/* =========================================================
+   VERY SHORT SCREEN
+   ========================================================= */
+
+@media (max-height: 680px) {
+
+  .title {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 8px;
+  }
+
+  .mascot-wrap {
+    height: 45px;
+  }
+
+  .mascot-image {
+    height: 40px;
+
+    max-height: 40px;
+  }
+
+  .card {
+    padding: 11px 14px 10px;
+  }
+
+  .top-row {
+    margin-bottom: 5px;
+  }
+
+  .icon-btn {
+    height: 22px;
+
+    font-size: 8px;
+  }
+
+  .display {
+    min-height: 52px;
+
+    padding: 6px 11px;
+
+    margin-bottom: 6px;
+  }
+
+  .sci-grid {
+    gap: 4px;
+
+    margin-bottom: 5px;
+  }
+
+  .sci-grid button.key {
+    padding: 5px 0;
+
+    font-size: 9px;
+  }
+
+  .grid {
+    gap: 5px;
+  }
+
+  button.key {
+    padding: 9px 0;
+
+    font-size: 15px;
+  }
+
+  .footer-note {
+    font-size: 7px;
+
+    margin-top: 4px;
+  }
+}

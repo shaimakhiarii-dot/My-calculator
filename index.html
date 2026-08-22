@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>My Calculator</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Playfair+Display:wght@800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- =================================================
+         TITLE
+         ================================================= -->
+
+    <div class="page-title">
+
+      <div class="title">
+        My Calculator
+      </div>
+
+      <div class="subtitle">
+        Scientific
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SMALL STICKER
+         ================================================= -->
+
+    <div class="mascot-wrap">
+
+      <img
+        src="image.png"
+        alt="Mathematician"
+        class="mascot-image"
+      >
+
+    </div>
+
+
+    <!-- =================================================
+         CALCULATOR
+         ================================================= -->
+
+    <div class="card">
+
+      <!-- TOP CONTROLS -->
+
+      <div class="top-row">
+
+        <div class="icon-row full">
+
+          <button
+            class="icon-btn"
+            id="degBtn"
+            title="Degrees / Radians"
+          >
+            DEG
+          </button>
+
+          <button
+            class="icon-btn"
+            id="histBtn"
+            title="History"
+          >
+            HIST
+          </button>
+
+          <button
+            class="icon-btn"
+            id="soundBtn"
+            title="Sound"
+          >
+            SND
+          </button>
+
+          <button
+            class="icon-btn"
+            id="themeBtn"
+            title="Dark mode"
+          >
+            DARK
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- DISPLAY -->
+
+      <div class="display">
+
+        <div
+          class="expr"
+          id="expr"
+        >
+          &nbsp;
+        </div>
+
+        <div
+          class="result"
+          id="result"
+        >
+          0
+        </div>
+
+      </div>
+
+
+      <!-- HISTORY -->
+
+      <div
+        class="history"
+        id="history"
+      >
+
+        <div
+          class="history-empty"
+          id="histEmpty"
+        >
+          No calculations yet
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           SCIENTIFIC BUTTONS
+           ================================================= -->
+
+      <div class="sci-grid">
+
+        <button
+          class="key"
+          data-op="sin("
+        >
+          sin
+        </button>
+
+        <button
+          class="key"
+          data-op="cos("
+        >
+          cos
+        </button>
+
+        <button
+          class="key"
+          data-op="tan("
+        >
+          tan
+        </button>
+
+        <button
+          class="key"
+          data-op="log("
+        >
+          log
+        </button>
+
+        <button
+          class="key"
+          data-op="ln("
+        >
+          ln
+        </button>
+
+
+        <button
+          class="key"
+          data-op="sqrt("
+        >
+          &radic;
+        </button>
+
+        <button
+          class="key"
+          data-op="^"
+        >
+          x^y
+        </button>
+
+        <button
+          class="key"
+          data-op="pi"
+        >
+          pi
+        </button>
+
+        <button
+          class="key"
+          data-op="e"
+        >
+          e
+        </button>
+
+        <button
+          class="key"
+          data-op="1/("
+        >
+          1/x
+        </button>
+
+      </div>
+
+
+      <!-- =================================================
+           MAIN BUTTONS
+           ================================================= -->
+
+      <div class="grid">
+
+        <!-- Row 1 -->
+
+        <button
+          class="key clear"
+          id="clearBtn"
+        >
+          C
+        </button>
+
+        <button
+          class="key op"
+          data-op="("
+        >
+          (
+        </button>
+
+        <button
+          class="key op"
+          data-op=")"
+        >
+          )
+        </button>
+
+        <button
+          class="key op"
+          data-op="/"
+        >
+          &divide;
+        </button>
+
+
+        <!-- Row 2 -->
+
+        <button
+          class="key"
+          data-num="7"
+        >
+          7
+        </button>
+
+        <button
+          class="key"
+          data-num="8"
+        >
+          8
+        </button>
+
+        <button
+          class="key"
+          data-num="9"
+        >
+          9
+        </button>
+
+        <button
+          class="key op"
+          data-op="*"
+        >
+          &times;
+        </button>
+
+
+        <!-- Row 3 -->
+
+        <button
+          class="key"
+          data-num="4"
+        >
+          4
+        </button>
+
+        <button
+          class="key"
+          data-num="5"
+        >
+          5
+        </button>
+
+        <button
+          class="key"
+          data-num="6"
+        >
+          6
+        </button>
+
+        <button
+          class="key op"
+          data-op="-"
+        >
+          &minus;
+        </button>
+
+
+        <!-- Row 4 -->
+
+        <button
+          class="key"
+          data-num="1"
+        >
+          1
+        </button>
+
+        <button
+          class="key"
+          data-num="2"
+        >
+          2
+        </button>
+
+        <button
+          class="key"
+          data-num="3"
+        >
+          3
+        </button>
+
+        <button
+          class="key op"
+          data-op="+"
+        >
+          +
+        </button>
+
+
+        <!-- Row 5 -->
+
+        <button
+          class="key"
+          id="delBtn"
+        >
+          &larr;
+        </button>
+
+        <button
+          class="key"
+          data-num="0"
+        >
+          0
+        </button>
+
+        <button
+          class="key"
+          data-num="."
+        >
+          .
+        </button>
+
+        <button
+          class="key eq"
+          id="eqBtn"
+        >
+          =
+        </button>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="footer-note">
+        Tap HIST to see past results &middot;
+        Tap DARK for night mode
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
